@@ -572,6 +572,8 @@ namespace CronExpressionDescriptor.Test
       Assert.Equal("Every 2 hours, between 01:00 AM and 05:59 AM and at 08:00 AM", GetDescription("0 1-5/2,8 * * *"));
       Assert.Equal("At 12:00 AM, every 5 days and on day 3 of the month", GetDescription("0 0 */5,3 * *"));
       Assert.Equal("At 12:00 AM, on day 1 of the month, every 3 months and only in February", GetDescription("0 0 1 */3,2 *"));
+      Assert.Equal("At 12:00 AM, on day 1 of the month, every 2 months, March through December and only in December", GetDescription("0 0 1 3/2,12 *"));
+      Assert.Equal("At 12:00 AM, on day 1 of the month, only in January and every 4 months, March through December", GetDescription("0 0 1 1,3/4 *"));
     }
 
     [Fact]
@@ -584,6 +586,7 @@ namespace CronExpressionDescriptor.Test
       // With day of month set, the plain days are only named, so the list doesn't read "and or on Monday"
       Assert.Equal("At 12:00 PM, on day 10 of the month, every 2 days of the week and Monday", GetDescription("0 12 10 * */2,1"));
       Assert.Equal("At 12:00 PM, on day 10 of the month, every 2 days of the week, Monday through Friday and Saturday", GetDescription("0 12 10 * 1-5/2,6"));
+      Assert.Equal("At 12:00 PM, on day 10 of the month, every 2 days of the week, Wednesday through Saturday and Monday", GetDescription("0 12 10 * 3/2,1"));
     }
 
     [Fact]

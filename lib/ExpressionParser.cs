@@ -236,8 +236,7 @@ namespace CronExpressionDescriptor
             - DOW part '3/2' will be converted to '3-6/2' (every 2 days between Tuesday and Saturday)
         */
 
-        if (expressionParts[i].Contains("/")
-            && expressionParts[i].IndexOfAny(new char[] { '*', '-', ',' }) == -1)
+        if (expressionParts[i].Contains("/"))
         {
           string stepRangeThrough = null;
           switch (i)
@@ -248,10 +247,25 @@ namespace CronExpressionDescriptor
             default: stepRangeThrough = null; break;
           }
 
-          if (stepRangeThrough != null)
+          // A DOW list whose step comes last (e.g. 'TUE,FRI/4') is a weekly interval for the whole list, so
+          // it is left as is.
+          bool isWeeklyInterval = i == 5 && expressionParts[i].Contains(",")
+              && !expressionParts[i].Split('/')[1].Contains(",");
+
+          if (stepRangeThrough != null && !isWeeklyInterval)
           {
-            string[] parts = expressionParts[i].Split('/');
-            expressionParts[i] = string.Format("{0}-{1}/{2}", parts[0], stepRangeThrough, parts[1]);
+            // Each list item is converted on its own (e.g. month part '3/2,12' becomes '3-12/2,12')
+            expressionParts[i] = string.Join(",", expressionParts[i].Split(',')
+                .Select(item =>
+                {
+                  if (!item.Contains("/") || item.IndexOfAny(new char[] { '*', '-' }) != -1)
+                  {
+                    return item;
+                  }
+
+                  string[] parts = item.Split('/');
+                  return string.Format("{0}-{1}/{2}", parts[0], stepRangeThrough, parts[1]);
+                }));
           }
         }
       }

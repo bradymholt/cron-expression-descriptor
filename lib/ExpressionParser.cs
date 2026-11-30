@@ -121,16 +121,16 @@ namespace CronExpressionDescriptor
       {
         string part = expressionParts[dayParts[0]];
         string otherPart = expressionParts[dayParts[1]];
-        if (HasWildcardListItem(part) && !part.StartsWith("*") && !otherPart.StartsWith("*"))
+        if (HasWildcardListItem(part, dayParts[0]) && !part.StartsWith("*") && !otherPart.StartsWith("*"))
         {
           expressionParts[dayParts[1]] = "*";
         }
       }
 
-      // A list that has "*" as one of its items covers every value ("*,5" is "*")
+      // A list that has "*" (or "*/1") as one of its items covers every value ("*,5" and "*/1,L-2" are "*")
       for (int i = 0; i < expressionParts.Length; i++)
       {
-        if (HasWildcardListItem(expressionParts[i]))
+        if (HasWildcardListItem(expressionParts[i], i))
         {
           expressionParts[i] = "*";
         }
@@ -257,9 +257,12 @@ namespace CronExpressionDescriptor
       }
     }
 
-    private static bool HasWildcardListItem(string expressionPart)
+    private static bool HasWildcardListItem(string expressionPart, int partIndex)
     {
-      return expressionPart.Contains(",") && expressionPart.Split(',').Contains("*");
+      // "*/1" and "0/1" (seconds, minutes, hours) or "1/1" (the rest) also cover every value
+      string firstValueStep = (partIndex <= 2 ? "0" : "1") + "/1";
+      return expressionPart.Contains(",")
+        && expressionPart.Split(',').Any(item => item == "*" || item == "*/1" || item == firstValueStep);
     }
   }
 }

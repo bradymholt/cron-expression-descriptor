@@ -557,6 +557,18 @@ namespace CronExpressionDescriptor.Test
     }
 
     [Fact]
+    public void TestListWithEveryValueStepItem()
+    {
+      // "*/1", and "0/1" or "1/1" from the first value, also cover every value
+      Assert.Equal("Every minute", GetDescription("*/1,5 * * * *"));
+      Assert.Equal("Every minute", GetDescription("0/1,5 * * * *"));
+      Assert.Equal("At 12:00 AM", GetDescription("0 0 */1,L-2 * *"));
+      Assert.Equal("At 12:00 AM", GetDescription("0 0 1/1,L-2 * *"));
+      Assert.Equal("At 12:00 AM, only on Monday", GetDescription("0 0 */1,5 * MON"));
+      Assert.Equal("At 12:00 AM", GetDescription("0 0 5,*/1 * MON"));
+    }
+
+    [Fact]
     public void TestDayListWithWildcardItemAndOtherDayPart()
     {
       // Day of month starts with "*", so it is combined with day of week using AND

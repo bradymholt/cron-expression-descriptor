@@ -225,6 +225,16 @@ namespace CronExpressionDescriptor.Test
     }
 
     [Fact]
+    public void TestLastDayOffsetInList()
+    {
+      Assert.Equal("At 12:00 AM, on day 1 of the month and 3 days before the last day of the month", GetDescription("0 0 1,L-3 * *"));
+      Assert.Equal("At 12:00 AM, on day 1 and 15 of the month and 3 days before the last day of the month", GetDescription("0 0 L-3,1,15 * *"));
+      Assert.Equal("At 12:00 AM, on the last day of the month and 1 days before the last day of the month", GetDescription("0 0 L-1,L * *"));
+      Assert.Equal("At 12:00 AM, 3 days before the last day of the month and 1 days before the last day of the month", GetDescription("0 0 L-3,L-1 * *"));
+      Assert.Equal("At 12:00 AM, between day 1 and 5 of the month and 2 days before the last day of the month", GetDescription("0 0 1-5,L-2 * *"));
+    }
+
+    [Fact]
     public void TestLastWeekdayOfTheMonth()
     {
       Assert.Equal("Every minute, on the last weekday of the month", GetDescription("* * LW * *"));
@@ -544,6 +554,31 @@ namespace CronExpressionDescriptor.Test
       Assert.Equal("At 12:00 AM", GetDescription("0 0 * *,3 *"));
       Assert.Equal("At 12:00 AM", GetDescription("0 0 * * MON,*"));
       Assert.Equal("At 12:00 PM", GetDescription("0 0 12 ? * * 2030,*"));
+    }
+
+    [Fact]
+    public void TestListWithEveryValueStepItem()
+    {
+      // "*/1", and "0/1" or "1/1" from the first value, also cover every value
+      Assert.Equal("Every minute", GetDescription("*/1,5 * * * *"));
+      Assert.Equal("Every minute", GetDescription("0/1,5 * * * *"));
+      Assert.Equal("At 12:00 AM", GetDescription("0 0 */1,L-2 * *"));
+      Assert.Equal("At 12:00 AM", GetDescription("0 0 1/1,L-2 * *"));
+      Assert.Equal("At 12:00 AM, only on Monday", GetDescription("0 0 */1,5 * MON"));
+      Assert.Equal("At 12:00 AM", GetDescription("0 0 5,*/1 * MON"));
+    }
+
+    [Fact]
+    public void TestDayOfWeekListWithEveryValueStepItem()
+    {
+      // Day of week starts at 0 (Sunday) by default, so "0/1" is every day and "1/1" is Monday to Saturday
+      Assert.Equal("At 12:00 AM", GetDescription("0 0 * * 0/1,3"));
+      Assert.NotEqual("At 12:00 AM", GetDescription("0 0 * * 1/1,3"));
+
+      Options options = new Options();
+      options.DayOfWeekStartIndexZero = false;
+      Assert.Equal("At 12:00 AM", GetDescription("0 0 * * 1/1,3", options));
+      Assert.NotEqual("At 12:00 AM", GetDescription("0 0 * * 2/1,3", options));
     }
 
     [Fact]

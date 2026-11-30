@@ -257,10 +257,12 @@ namespace CronExpressionDescriptor
       }
     }
 
-    private static bool HasWildcardListItem(string expressionPart, int partIndex)
+    private bool HasWildcardListItem(string expressionPart, int partIndex)
     {
-      // "*/1" and "0/1" (seconds, minutes, hours) or "1/1" (the rest) also cover every value
-      string firstValueStep = (partIndex <= 2 ? "0" : "1") + "/1";
+      // "*/1" and "<first value>/1" also cover every value: "0/1" for seconds, minutes, hours and (zero-based)
+      // day of week, "1/1" for the rest
+      bool startsAtZero = partIndex <= 2 || (partIndex == 5 && m_options.DayOfWeekStartIndexZero);
+      string firstValueStep = (startsAtZero ? "0" : "1") + "/1";
       return expressionPart.Contains(",")
         && expressionPart.Split(',').Any(item => item == "*" || item == "*/1" || item == firstValueStep);
     }

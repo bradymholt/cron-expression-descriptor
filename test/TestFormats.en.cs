@@ -569,6 +569,19 @@ namespace CronExpressionDescriptor.Test
     }
 
     [Fact]
+    public void TestDayOfWeekListWithEveryValueStepItem()
+    {
+      // Day of week starts at 0 (Sunday) by default, so "0/1" is every day and "1/1" is Monday to Saturday
+      Assert.Equal("At 12:00 AM", GetDescription("0 0 * * 0/1,3"));
+      Assert.NotEqual("At 12:00 AM", GetDescription("0 0 * * 1/1,3"));
+
+      Options options = new Options();
+      options.DayOfWeekStartIndexZero = false;
+      Assert.Equal("At 12:00 AM", GetDescription("0 0 * * 1/1,3", options));
+      Assert.NotEqual("At 12:00 AM", GetDescription("0 0 * * 2/1,3", options));
+    }
+
+    [Fact]
     public void TestDayListWithWildcardItemAndOtherDayPart()
     {
       // Day of month starts with "*", so it is combined with day of week using AND

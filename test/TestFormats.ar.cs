@@ -94,7 +94,7 @@ namespace CronExpressionDescriptor.Test
       Options options = new Options();
       options.Use24HourTimeFormat = false;
 
-      Assert.Equal("عند 11:00 مساءً، من الاثنين إلى الجمعة", GetDescription("0 23 ? * MON-FRI", options));
+      Assert.Equal("عند 11:00 مساءً, الاثنين حتى الجمعة", GetDescription("0 23 ? * MON-FRI", options));
     }
 
     // ---------- Time lists and ranges ----------
@@ -114,7 +114,7 @@ namespace CronExpressionDescriptor.Test
     [Fact]
     public void TestMinuteRangeInSingleHour()
     {
-      Assert.Equal("كل دقيقة بين 11:00 صباحاً و 11:10 صباحاً", GetDescription("0-10 11 * * *"));
+      Assert.Equal("كل دقيقة من 11:00 صباحاً إلى 11:10 صباحاً", GetDescription("0-10 11 * * *"));
     }
 
     [Fact]
@@ -128,7 +128,7 @@ namespace CronExpressionDescriptor.Test
     [Fact]
     public void TestWeekdaysAtTime()
     {
-      Assert.Equal("عند 11:30 صباحاً، من الاثنين إلى الجمعة", GetDescription("30 11 * * 1-5"));
+      Assert.Equal("عند 11:30 صباحاً, الاثنين حتى الجمعة", GetDescription("30 11 * * 1-5"));
     }
 
     // ---------- Days of month ----------
@@ -172,7 +172,13 @@ namespace CronExpressionDescriptor.Test
     [Fact]
     public void TestParticularWeekdayOfTheMonth()
     {
-      Assert.Equal("كل دقيقة، في يوم العمل الأقرب إلى 5 من الشهر", GetDescription("* * 5W * *"));
+      Assert.Equal("كل دقيقة، في يوم العمل الأقرب إلى يوم 5 من الشهر", GetDescription("* * 5W * *"));
+    }
+
+    [Fact]
+    public void TestSteppedDayOfMonthRange()
+    {
+      Assert.Equal("كل دقيقة, كل 3 يوم, من اليوم 1 إلى 10 من الشهر", GetDescription("* * 1-10/3 * *"));
     }
 
     // ---------- Months ----------
@@ -180,25 +186,31 @@ namespace CronExpressionDescriptor.Test
     [Fact]
     public void TestOneMonthOnly()
     {
-      Assert.Equal("كل دقيقة، فقط في مارس", GetDescription("* * * 3 *"));
+      Assert.Equal("كل دقيقة, فقط في مارس", GetDescription("* * * 3 *"));
     }
 
     [Fact]
     public void TestTwoMonthsOnly()
     {
-      Assert.Equal("كل دقيقة، فقط في مارس و يونيو", GetDescription("* * * 3,6 *"));
+      Assert.Equal("كل دقيقة, فقط في مارس ويونيو", GetDescription("* * * 3,6 *"));
+    }
+
+    [Fact]
+    public void TestMonthRangeInsideList()
+    {
+      Assert.Equal("كل دقيقة, فقط في يناير حتى مارس ويونيو", GetDescription("* * * 1-3,6 *"));
     }
 
     [Fact]
     public void TestMonthName()
     {
-      Assert.Equal("عند 12:23 مساءً، فقط في يناير", GetDescription("23 12 * JAN *"));
+      Assert.Equal("عند 12:23 مساءً, فقط في يناير", GetDescription("23 12 * JAN *"));
     }
 
     [Fact]
     public void TestMonthNameRange()
     {
-      Assert.Equal("عند 12:23 مساءً، من يناير إلى فبراير", GetDescription("23 12 * JAN-FEB *"));
+      Assert.Equal("عند 12:23 مساءً, يناير حتى فبراير", GetDescription("23 12 * JAN-FEB *"));
     }
   }
 }

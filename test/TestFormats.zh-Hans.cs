@@ -156,13 +156,26 @@ namespace CronExpressionDescriptor.Test
         [Fact]
         public void TestDayOfWeekOnceInMonth()
         {
-            Assert.Equal("每分钟, 在 第三个星期一 每月", GetDescription("* * * * MON#3"));
+            Assert.Equal("每分钟, 每月的第三个星期一", GetDescription("* * * * MON#3"));
         }
 
         [Fact]
         public void TestLastDayOfTheWeekOfTheMonth()
         {
-            Assert.Equal("每分钟, 每月的最后一个 星期四 ", GetDescription("* * * * 4L"));
+            Assert.Equal("每分钟, 每月的最后一个星期四", GetDescription("* * * * 4L"));
+        }
+
+        [Fact]
+        public void TestLastDayOffset()
+        {
+            Assert.Equal("在 12:00 AM, 每月的最后一天的前 5 天", GetDescription("0 0 0 L-5 * ?"));
+            Assert.Equal("在 12:00 AM, 每月的 1 号 和 每月的最后一天的前 3 天", GetDescription("0 0 1,L-3 * *"));
+        }
+
+        [Fact]
+        public void TestMultipleNthDayOfWeek()
+        {
+            Assert.Equal("在 09:00 AM, 每月的第二个 和 第四个 星期一", GetDescription("0 0 9 * * 1#2,1#4"));
         }
 
         [Fact]
@@ -186,25 +199,25 @@ namespace CronExpressionDescriptor.Test
         [Fact]
         public void TestFirstWeekdayOfTheMonth()
         {
-            Assert.Equal("每分钟, 每月的 第一个平日 ", GetDescription("* * 1W * *"));
+            Assert.Equal("每分钟, 每月的 第一个平日", GetDescription("* * 1W * *"));
         }
 
         [Fact]
         public void TestFirstWeekdayOfTheMonth2()
         {
-            Assert.Equal("每分钟, 每月的 第一个平日 ", GetDescription("* * W1 * *"));
+            Assert.Equal("每分钟, 每月的 第一个平日", GetDescription("* * W1 * *"));
         }
 
         [Fact]
         public void TestParticularWeekdayOfTheMonth()
         {
-            Assert.Equal("每分钟, 每月的 最接近 5 号的平日 ", GetDescription("* * 5W * *"));
+            Assert.Equal("每分钟, 每月的 最接近 5 号的平日", GetDescription("* * 5W * *"));
         }
 
         [Fact]
         public void TestParticularWeekdayOfTheMonth2()
         {
-            Assert.Equal("每分钟, 每月的 最接近 5 号的平日 ", GetDescription("* * W5 * *"));
+            Assert.Equal("每分钟, 每月的 最接近 5 号的平日", GetDescription("* * W5 * *"));
         }
 
         [Fact]
@@ -300,7 +313,7 @@ namespace CronExpressionDescriptor.Test
         [Fact]
         public void TestDayOfWeekModifier()
         {
-            Assert.Equal("在 12:23 PM, 在 第二个星期日 每月", GetDescription("23 12 * * SUN#2"));
+            Assert.Equal("在 12:23 PM, 每月的第二个星期日", GetDescription("23 12 * * SUN#2"));
         }
 
         [Fact]
@@ -309,7 +322,7 @@ namespace CronExpressionDescriptor.Test
             Options options = new Options();
             options.DayOfWeekStartIndexZero = false;
 
-            Assert.Equal("在 12:23 PM, 在 第二个星期日 每月", GetDescription("23 12 * * 1#2", options));
+            Assert.Equal("在 12:23 PM, 每月的第二个星期日", GetDescription("23 12 * * 1#2", options));
         }
 
         [Fact]

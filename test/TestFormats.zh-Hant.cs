@@ -162,7 +162,7 @@ namespace CronExpressionDescriptor.Test
         [Fact]
         public void TestLastDayOfTheWeekOfTheMonth()
         {
-            Assert.Equal("每分鐘, 每月的最後一個 星期四", GetDescription("* * * * 4L"));
+            Assert.Equal("每分鐘, 每月的最後一個星期四", GetDescription("* * * * 4L"));
         }
 
         [Fact]

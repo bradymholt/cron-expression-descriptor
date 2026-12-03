@@ -225,7 +225,7 @@
     <comment>X0OfTheMonth description</comment>
   </data>
   <data name="CommaOnTheLastX0OfTheMonth" xml:space="preserve">
-    <value>, 每月的最后一个 {0}</value>
+    <value>, 每月的最后一个{0}</value>
     <comment>OnTheLastX0OfTheMonth description</comment>
   </data>
   <data name="CommaOnlyOnX0" xml:space="preserve">

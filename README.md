@@ -94,6 +94,7 @@ ExpressionDescriptor.GetDescription("0-10 11 * * *", new Options { Locale = "de"
 | Language | Locale | Contributor |
 | --- | --- | --- |
 | English | `en` | [Brady Holt](https://github.com/bradymholt) |
+| Arabic | `ar` | [ Mohamed A.Ezzat ](https://github.com/MohamedAhmedEz) |
 | Chinese (Simplified) | `zh-Hans` (`zh-CN`) | [Star Peng](https://github.com/starpeng) |
 | Chinese (Traditional) | `zh-Hant` (`zh-TW`) | [Ricky Chiang](https://github.com/metavige) |
 | Czech | `cs` | [Jirka](https://github.com/Betacart) |

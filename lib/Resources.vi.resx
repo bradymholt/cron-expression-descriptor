@@ -253,19 +253,19 @@
     <comment>CommaOnTheLastDayOfTheMonth description</comment>
   </data>
   <data name="CommaOnTheLastWeekdayOfTheMonth" xml:space="preserve">
-    <value>, vào ngày cuối tuần</value>
+    <value>, vào ngày làm việc cuối cùng của tháng</value>
     <comment>OnTheLastWeekdayOfTheMonth description</comment>
   </data>
   <data name="FirstWeekday" xml:space="preserve">
-    <value>thứ tư đầu tiên</value>
+    <value>ngày làm việc đầu tiên</value>
     <comment>FirstWeekday description</comment>
   </data>
   <data name="WeekdayNearestDayX0" xml:space="preserve">
-    <value>weekday gần ngày  {0} nhất</value>
+    <value>ngày làm việc gần ngày {0} nhất</value>
     <comment>WeekdayNearestDayX0 description</comment>
   </data>
   <data name="CommaOnTheX0OfTheMonth" xml:space="preserve">
-    <value>, vào ngày {0} của tháng</value>
+    <value>, vào {0} của tháng</value>
     <comment>CommaOnTheX0OfTheMonth description</comment>
   </data>
   <data name="CommaEveryX0Days" xml:space="preserve">

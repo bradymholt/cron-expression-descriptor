@@ -26,5 +26,17 @@ namespace CronExpressionDescriptor.Test
     {
       Assert.Equal("11:30 午前", GetDescription("30 11 * * *"));
     }
+
+    [Fact]
+    public void TestTwoTimesEachAfternoon()
+    {
+      Assert.Equal("02:30 午後 と 04:30 午後", GetDescription("30 14,16 * * *"));
+    }
+
+    [Fact]
+    public void TestThreeTimesDaily()
+    {
+      Assert.Equal("06:30 午前, 02:30 午後 と 04:30 午後", GetDescription("30 6,14,16 * * *"));
+    }
   }
 }

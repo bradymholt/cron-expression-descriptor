@@ -215,7 +215,13 @@ namespace CronExpressionDescriptor
         description.Append(GetString("At"));
         for (int i = 0; i < hourParts.Length; i++)
         {
-          description.Append(" ").Append(FormatTime(hourParts[i], minuteExpression));
+          // Some locales have no word for "At", so the first time must not start with a space
+          if (description.Length > 0)
+          {
+            description.Append(" ");
+          }
+
+          description.Append(FormatTime(hourParts[i], minuteExpression));
 
           if (i < (hourParts.Length - 2))
           {

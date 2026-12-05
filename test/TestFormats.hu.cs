@@ -97,13 +97,13 @@ namespace CronExpressionDescriptor.Test
     [Fact]
     public void TestTwoTimesEachAfternoon()
     {
-      Assert.Equal(" 14:30 és  16:30", GetDescription("30 14,16 * * *"));
+      Assert.Equal("14:30 és 16:30", GetDescription("30 14,16 * * *"));
     }
 
     [Fact]
     public void TestThreeTimesDaily()
     {
-      Assert.Equal(" 06:30, 14:30 és  16:30", GetDescription("30 6,14,16 * * *"));
+      Assert.Equal("06:30, 14:30 és 16:30", GetDescription("30 6,14,16 * * *"));
     }
 
     [Fact]

@@ -137,7 +137,7 @@
     <comment>EveryMinuteBetweenX0AndX1 description</comment>
   </data>
   <data name="At" xml:space="preserve">
-    <value> </value>
+    <value />
     <comment>At description</comment>
   </data>
   <data name="SpaceAnd" xml:space="preserve">

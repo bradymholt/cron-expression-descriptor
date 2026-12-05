@@ -141,7 +141,7 @@
     <comment>At description</comment>
   </data>
   <data name="SpaceAnd" xml:space="preserve">
-    <value>و </value>
+    <value> و</value>
     <comment>And description</comment>
   </data>
   <data name="EverySecond" xml:space="preserve">

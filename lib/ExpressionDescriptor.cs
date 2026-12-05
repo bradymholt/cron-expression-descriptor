@@ -14,6 +14,9 @@ namespace CronExpressionDescriptor
     private readonly char[] m_specialCharacters = new char[] { '/', '-', ',', '*' };
     private static readonly Regex WeekdayNumberRegex = new Regex(@"(\d{1,2}W)|(W\d{1,2})");
     private static readonly Regex LastDayOffsetRegex = new Regex(@"L-(\d{1,2})");
+    // The Arabic resources start their comma-led parts with an Arabic comma (U+060C) instead of ","
+    private static readonly char[] LeadingCommaChars = new char[] { ',', '\u060C' };
+    private static readonly Regex ArabicLeadingPrepositionRegex = new Regex(@"^(?:\u0641\u064A|\u0639\u0646\u062F) ");
 
     private readonly string[] m_24hourTimeFormatTwoLetterISOLanguageName = new string[] { "ru", "uk", "de", "it", "tr", "pl", "ro", "da", "sl", "fi", "sv", "nb", "hu", "cs", "ky", "fr", "nl", "pt" };
 
@@ -455,7 +458,7 @@ namespace CronExpressionDescriptor
       {
         string daysContent = GetListDescription(basePart.Split(',')
             .Select(item => item.Contains("-")
-                ? GenerateBetweenSegmentDescription(item, s => GetString("CommaX0ThroughX1"), GetSingleDayName).TrimStart(',').TrimStart()
+                ? GenerateBetweenSegmentDescription(item, s => GetString("CommaX0ThroughX1"), GetSingleDayName).TrimStart(LeadingCommaChars).TrimStart()
                 : GetSingleDayName(item))
             .ToArray());
 
@@ -513,7 +516,7 @@ namespace CronExpressionDescriptor
           .Select((g, i) =>
           {
             string groupDescription = GetDayOfWeekDescription(string.Join(",", g));
-            return i == 0 ? groupDescription : groupDescription.TrimStart(',').TrimStart();
+            return i == 0 ? groupDescription : groupDescription.TrimStart(LeadingCommaChars).TrimStart();
           })
           .ToArray();
 
@@ -550,7 +553,7 @@ namespace CronExpressionDescriptor
 
             return isDomSpecified && item.IndexOfAny(new char[] { '/', '-', '#', 'L' }) == -1
                 ? GetSingleDayName(item)
-                : GetDayOfWeekDescription(item).TrimStart(',').TrimStart();
+                : GetDayOfWeekDescription(item).TrimStart(LeadingCommaChars).TrimStart();
           })
           .ToArray());
     }
@@ -651,7 +654,7 @@ namespace CronExpressionDescriptor
             .Concat(lastDayOffsetItems)
             .Select(GetDayOfMonthDescription)
             .Where(s => !string.IsNullOrEmpty(s))
-            .Select((s, i) => i == 0 ? s : GetString("SpaceAndSpace") + s.TrimStart(',').TrimStart())
+            .Select((s, i) => i == 0 ? s : GetString("SpaceAndSpace") + s.TrimStart(LeadingCommaChars).TrimStart())
             .ToArray();
 
         return string.Concat(parts);
@@ -783,7 +786,7 @@ namespace CronExpressionDescriptor
             {
               string itemDescription = GetSegmentDescription(segment, allDescription, getSingleItemDescription,
                   getIntervalDescriptionFormat, getBetweenDescriptionFormat, getDescriptionFormat, getRangeFormat);
-              return i > 0 && itemDescription.StartsWith(", ") ? itemDescription.Substring(2) : itemDescription;
+              return i > 0 && (itemDescription.StartsWith(", ") || itemDescription.StartsWith("\u060C ")) ? itemDescription.Substring(2) : itemDescription;
             })
             .ToArray();
 
@@ -810,7 +813,12 @@ namespace CronExpressionDescriptor
         {
           string rangeItemDescription = string.Format(getDescriptionFormat(segments[0]), getSingleItemDescription(segments[0]));
           //remove any leading comma
-          rangeItemDescription = rangeItemDescription.Replace(", ", "");
+          rangeItemDescription = rangeItemDescription.Replace(", ", "").Replace("\u060C ", "");
+          if (m_culture.TwoLetterISOLanguageName == "ar")
+          {
+            // The Arabic CommaStartingX0 already ends with "from", so drop the item's own leading "on" or "at"
+            rangeItemDescription = ArabicLeadingPrepositionRegex.Replace(rangeItemDescription, "");
+          }
 
           description += string.Format(GetString("CommaStartingX0"), rangeItemDescription);
         }

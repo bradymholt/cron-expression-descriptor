@@ -212,5 +212,33 @@ namespace CronExpressionDescriptor.Test
     {
       Assert.Equal("عند 12:23 مساءً, يناير حتى فبراير", GetDescription("23 12 * JAN-FEB *"));
     }
+
+    [Fact]
+    public void TestListWithStepDropsArabicCommaBeforeLaterItems()
+    {
+      Assert.Equal("كل دقيقة, فقط في يناير وكل 2 شهر", GetDescription("* * * 1,*/2 *"));
+      Assert.Equal("كل دقيقة, فقط يوم الاثنين وكل 2 من أيام الأسبوع", GetDescription("* * * * 1,*/2"));
+    }
+
+    [Fact]
+    public void TestLastDayOffsetInListDropsArabicComma()
+    {
+      Assert.Equal("كل دقيقة، في اليوم 1 من الشهر و3 يوم قبل آخر يوم من الشهر", GetDescription("* * 1,L-3 * *"));
+      Assert.Equal("كل دقيقة، 3 يوم قبل آخر يوم من الشهر و1 يوم قبل آخر يوم من الشهر", GetDescription("* * L-3,L-1 * *"));
+    }
+
+    [Fact]
+    public void TestStartingDayDropsArabicComma()
+    {
+      Assert.Equal("عند 12:00 صباحاً, كل 3 يوم، بدءاً من اليوم 5 من الشهر", GetDescription("0 0 5/3 * *"));
+    }
+
+    [Fact]
+    public void TestStartingDropsDoubledPreposition()
+    {
+      Assert.Equal("كل 10 ثانية، بدءاً من الثانية 5 من بداية الدقيقة", GetDescription("5/10 * * * * *"));
+      Assert.Equal("كل 10 دقيقة، بدءاً من الدقيقة 5 من بداية الساعة", GetDescription("5/10 * * * *"));
+      Assert.Equal("كل 3 ساعة، بدءاً من 01:00 صباحاً", GetDescription("0 1/3 * * *"));
+    }
   }
 }

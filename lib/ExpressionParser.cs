@@ -69,10 +69,10 @@ namespace CronExpressionDescriptor
              first part as a minute part rather than a second part. 
 
              Ways we detect:
-               1. Last part is a literal year (i.e. 2020)
+               1. Last part has a literal year in it (i.e. 2020, 2020-2030 or 2020/2), which a day of week never has
                2. 3rd or 5th part is specified as "?" (DOM or DOW)
           */                    
-          bool isYearWithNoSecondsPart = Regex.IsMatch(expressionPartsTemp[5], "\\d{4}$") || expressionPartsTemp[4] == "?" || expressionPartsTemp[2] == "?";
+          bool isYearWithNoSecondsPart = Regex.IsMatch(expressionPartsTemp[5], "\\d{4}") || expressionPartsTemp[4] == "?" || expressionPartsTemp[2] == "?";
 
           if (isYearWithNoSecondsPart)
           {

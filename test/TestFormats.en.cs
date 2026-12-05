@@ -379,6 +379,13 @@ namespace CronExpressionDescriptor.Test
     }
 
     [Fact]
+    public void TestYearStepWithoutSeconds()
+    {
+      Assert.Equal("At 07:05 AM, on day 1 of the month, every 4 years, 2016 through 9999", GetDescription("5 7 1 * * 2016/4"));
+      Assert.Equal("At 12:23 PM, January through March, every 2 years, 2013 through 2021", GetDescription("23 12 * JAN-MAR * 2013-2021/2"));
+    }
+
+    [Fact]
     public void TestHourRange()
     {
       Assert.Equal("Every 30 minutes, between 08:00 AM and 09:59 AM, on day 5 and 20 of the month", GetDescription("0 0/30 8-9 5,20 * ?"));

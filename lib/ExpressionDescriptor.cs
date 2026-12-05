@@ -16,6 +16,7 @@ namespace CronExpressionDescriptor
     private static readonly Regex LastDayOffsetRegex = new Regex(@"L-(\d{1,2})");
     // The Arabic resources start their comma-led parts with an Arabic comma (U+060C) instead of ","
     private static readonly char[] LeadingCommaChars = new char[] { ',', '\u060C' };
+    private static readonly Regex ArabicLeadingPrepositionRegex = new Regex(@"^(?:\u0641\u064A|\u0639\u0646\u062F) ");
 
     private readonly string[] m_24hourTimeFormatTwoLetterISOLanguageName = new string[] { "ru", "uk", "de", "it", "tr", "pl", "ro", "da", "sl", "fi", "sv", "nb", "hu", "cs", "ky", "fr", "nl", "pt" };
 
@@ -813,6 +814,11 @@ namespace CronExpressionDescriptor
           string rangeItemDescription = string.Format(getDescriptionFormat(segments[0]), getSingleItemDescription(segments[0]));
           //remove any leading comma
           rangeItemDescription = rangeItemDescription.Replace(", ", "").Replace("\u060C ", "");
+          if (m_culture.TwoLetterISOLanguageName == "ar")
+          {
+            // The Arabic CommaStartingX0 already ends with "from", so drop the item's own leading "on" or "at"
+            rangeItemDescription = ArabicLeadingPrepositionRegex.Replace(rangeItemDescription, "");
+          }
 
           description += string.Format(GetString("CommaStartingX0"), rangeItemDescription);
         }

@@ -230,7 +230,15 @@ namespace CronExpressionDescriptor.Test
     [Fact]
     public void TestStartingDayDropsArabicComma()
     {
-      Assert.Equal("عند 12:00 صباحاً, كل 3 يوم، بدءاً من في اليوم 5 من الشهر", GetDescription("0 0 5/3 * *"));
+      Assert.Equal("عند 12:00 صباحاً, كل 3 يوم، بدءاً من اليوم 5 من الشهر", GetDescription("0 0 5/3 * *"));
+    }
+
+    [Fact]
+    public void TestStartingDropsDoubledPreposition()
+    {
+      Assert.Equal("كل 10 ثانية، بدءاً من الثانية 5 من بداية الدقيقة", GetDescription("5/10 * * * * *"));
+      Assert.Equal("كل 10 دقيقة، بدءاً من الدقيقة 5 من بداية الساعة", GetDescription("5/10 * * * *"));
+      Assert.Equal("كل 3 ساعة، بدءاً من 01:00 صباحاً", GetDescription("0 1/3 * * *"));
     }
   }
 }

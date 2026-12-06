@@ -225,7 +225,7 @@
     <comment>X0OfTheMonth description</comment>
   </data>
   <data name="CommaOnTheLastX0OfTheMonth" xml:space="preserve">
-    <value>, {0}</value>
+    <value>, 月の最後の {0}</value>
     <comment>OnTheLastX0OfTheMonth description</comment>
   </data>
   <data name="CommaOnlyOnX0" xml:space="preserve">

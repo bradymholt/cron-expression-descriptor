@@ -197,27 +197,27 @@
     <comment>X0ThroughX1 description</comment>
   </data>
   <data name="First" xml:space="preserve">
-    <value>πρώτα</value>
+    <value>πρώτη</value>
     <comment>First description</comment>
   </data>
   <data name="Second" xml:space="preserve">
-    <value>δεύτερος</value>
+    <value>δεύτερη</value>
     <comment>Second description</comment>
   </data>
   <data name="Third" xml:space="preserve">
-    <value>τρίτος</value>
+    <value>τρίτη</value>
     <comment>Third description</comment>
   </data>
   <data name="Fourth" xml:space="preserve">
-    <value>τέταρτος</value>
+    <value>τέταρτη</value>
     <comment>Fourth description</comment>
   </data>
   <data name="Fifth" xml:space="preserve">
-    <value>πέμπτος</value>
+    <value>πέμπτη</value>
     <comment>Fifth description</comment>
   </data>
   <data name="CommaOnThe" xml:space="preserve">
-    <value>, την</value>
+    <value>, την </value>
     <comment>OnThe description</comment>
   </data>
   <data name="SpaceX0OfTheMonth" xml:space="preserve">

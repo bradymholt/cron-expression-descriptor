@@ -158,7 +158,7 @@ namespace CronExpressionDescriptor.Test
     [Fact]
     public void TestDayOfWeekOnceInMonth()
     {
-      Assert.ContainsCaseInsensitive("Κάθε λεπτό, τηντρίτος Δευτέρα του μήνα", GetDescription("* * * * MON#3"));
+      Assert.ContainsCaseInsensitive("Κάθε λεπτό, την τρίτη Δευτέρα του μήνα", GetDescription("* * * * MON#3"));
     }
 
     [Fact]
@@ -302,7 +302,7 @@ namespace CronExpressionDescriptor.Test
     [Fact]
     public void TestDayOfWeekModifier()
     {
-      Assert.ContainsCaseInsensitive("Στις 12:23 μμ, τηνδεύτερος Κυριακή του μήνα", GetDescription("23 12 * * SUN#2"));
+      Assert.ContainsCaseInsensitive("Στις 12:23 μμ, την δεύτερη Κυριακή του μήνα", GetDescription("23 12 * * SUN#2"));
     }
 
     [Fact]
@@ -311,7 +311,7 @@ namespace CronExpressionDescriptor.Test
       Options options = new Options();
       options.DayOfWeekStartIndexZero = false;
 
-      Assert.ContainsCaseInsensitive("Στις 12:23 μμ, τηνδεύτερος Κυριακή του μήνα", GetDescription("23 12 * * 1#2", options));
+      Assert.ContainsCaseInsensitive("Στις 12:23 μμ, την δεύτερη Κυριακή του μήνα", GetDescription("23 12 * * 1#2", options));
     }
 
     [Fact]

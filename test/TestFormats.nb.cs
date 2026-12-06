@@ -168,6 +168,13 @@ namespace CronExpressionDescriptor.Test
         }
 
         [Fact]
+        public void TestDayOfWeekModifier()
+        {
+            Assert.Equal(
+                "Klokken 12:23, den andre søndag i måneden", GetDescription("23 12 * * SUN#2"));
+        }
+
+        [Fact]
         public void TestLastDayOfTheWeekOfTheMonth()
         {
             Assert.Equal(

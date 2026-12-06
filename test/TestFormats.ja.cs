@@ -38,5 +38,17 @@ namespace CronExpressionDescriptor.Test
     {
       Assert.Equal("06:30 午前, 02:30 午後 と 04:30 午後", GetDescription("30 6,14,16 * * *"));
     }
+
+    [Fact]
+    public void TestDayOfWeekOnceInMonth()
+    {
+      Assert.Equal("毎分, 月の3 番目の 月曜日", GetDescription("* * * * MON#3"));
+    }
+
+    [Fact]
+    public void TestLastDayOfTheWeekOfTheMonth()
+    {
+      Assert.Equal("毎分, 月の最後の 木曜日", GetDescription("* * * * 4L"));
+    }
   }
 }

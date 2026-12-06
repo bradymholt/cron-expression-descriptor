@@ -269,7 +269,7 @@
     <comment>MinutesX0ThroughX1PastTheHour description</comment>
   </data>
   <data name="Second" xml:space="preserve">
-    <value>sekund</value>
+    <value>andre</value>
     <comment>Second description</comment>
   </data>
   <data name="SecondsX0ThroughX1PastTheMinute" xml:space="preserve">

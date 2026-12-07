@@ -216,6 +216,10 @@
     <value>thứ năm</value>
     <comment>Fifth description</comment>
   </data>
+  <data name="OrdinalX0DayOfWeekX1" xml:space="preserve">
+    <value>{1} {0}</value>
+    <comment>Order of an ordinal ({0}) and a day name ({1}), e.g. "the second Monday"</comment>
+  </data>
   <data name="CommaOnThe" xml:space="preserve">
     <value>, vào </value>
     <comment>OnThe description</comment>

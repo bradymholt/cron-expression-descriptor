@@ -410,12 +410,25 @@ namespace CronExpressionDescriptor
       }
     }
 
+    // Languages that put the ordinal after the day name (e.g. Vietnamese "Thứ Hai thứ hai") set the
+    // optional OrdinalX0DayOfWeekX1 resource; all others keep "ordinal day".
+    private string FormatOrdinalDayOfWeek(string ordinal, string dayName)
+    {
+      return string.Format(GetString("OrdinalX0DayOfWeekX1") ?? "{0} {1}", ordinal, dayName);
+    }
+
     private string GetDayOfWeekFormat(string dowExpression)
     {
       if (dowExpression.Contains("#"))
       {
         Match hashMatch = Regex.Match(dowExpression, @"#(\d+)");
         string ordinal = hashMatch.Success ? hashMatch.Groups[1].Value : string.Empty;
+        if (GetString("OrdinalX0DayOfWeekX1") != null)
+        {
+          string monthSuffix = GetString("SpaceX0OfTheMonth").Replace(" {0}", string.Empty).Replace("{0}", string.Empty);
+          return string.Concat(GetString("CommaOnThe"), FormatOrdinalDayOfWeek(GetOrdinalDescription(ordinal), "{0}"), monthSuffix);
+        }
+
         return string.Concat(GetString("CommaOnThe"), GetOrdinalDescription(ordinal), GetString("SpaceX0OfTheMonth"));
       }
 
@@ -593,12 +606,12 @@ namespace CronExpressionDescriptor
       if (parsedParts.Select(p => p.Day).Distinct().Count() == 1)
       {
         string ordinalList = GetListDescription(parsedParts.Select(p => p.Ordinal).ToArray());
-        dayOfWeekDescription = string.Format("{0} {1}", ordinalList, GetSingleDayName(parsedParts[0].Day));
+        dayOfWeekDescription = FormatOrdinalDayOfWeek(ordinalList, GetSingleDayName(parsedParts[0].Day));
       }
       else
       {
         dayOfWeekDescription = GetListDescription(parsedParts
-            .Select(p => string.Format("{0} {1}", p.Ordinal, GetSingleDayName(p.Day)))
+            .Select(p => FormatOrdinalDayOfWeek(p.Ordinal, GetSingleDayName(p.Day)))
             .ToArray());
       }
 

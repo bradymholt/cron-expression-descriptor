@@ -425,8 +425,7 @@ namespace CronExpressionDescriptor
         string ordinal = hashMatch.Success ? hashMatch.Groups[1].Value : string.Empty;
         if (GetString("OrdinalX0DayOfWeekX1") != null)
         {
-          string monthSuffix = GetString("SpaceX0OfTheMonth").Replace(" {0}", string.Empty).Replace("{0}", string.Empty);
-          return string.Concat(GetString("CommaOnThe"), FormatOrdinalDayOfWeek(GetOrdinalDescription(ordinal), "{0}"), monthSuffix);
+          return string.Concat(GetString("CommaOnThe"), FormatOrdinalDayOfWeek(GetOrdinalDescription(ordinal), "{0}"), GetMonthSuffix());
         }
 
         return string.Concat(GetString("CommaOnThe"), GetOrdinalDescription(ordinal), GetString("SpaceX0OfTheMonth"));
@@ -603,7 +602,8 @@ namespace CronExpressionDescriptor
       }
 
       string dayOfWeekDescription;
-      if (parsedParts.Select(p => p.Day).Distinct().Count() == 1)
+      // "first and third Monday" only reads right when the ordinals come before the day name.
+      if (GetString("OrdinalX0DayOfWeekX1") == null && parsedParts.Select(p => p.Day).Distinct().Count() == 1)
       {
         string ordinalList = GetListDescription(parsedParts.Select(p => p.Ordinal).ToArray());
         dayOfWeekDescription = FormatOrdinalDayOfWeek(ordinalList, GetSingleDayName(parsedParts[0].Day));
@@ -615,8 +615,13 @@ namespace CronExpressionDescriptor
             .ToArray());
       }
 
-      string monthSuffix = GetString("SpaceX0OfTheMonth").Replace(" {0}", string.Empty).Replace("{0}", string.Empty);
-      return string.Concat(GetString("CommaOnThe"), dayOfWeekDescription, monthSuffix);
+      return string.Concat(GetString("CommaOnThe"), dayOfWeekDescription, GetMonthSuffix());
+    }
+
+    // "of the month" without the {0} placeholder, for descriptions that already hold the day name.
+    private string GetMonthSuffix()
+    {
+      return GetString("SpaceX0OfTheMonth").Replace(" {0}", string.Empty).Replace("{0}", string.Empty);
     }
 
     /// <summary>

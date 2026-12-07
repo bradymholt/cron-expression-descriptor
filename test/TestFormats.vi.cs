@@ -84,7 +84,7 @@ namespace CronExpressionDescriptor.Test
     [Fact]
     public void TestNthDayOfWeekList()
     {
-      Assert.Equal("Tại 09:00 AM, vào Thứ Hai đầu tiên và thứ ba của tháng", GetDescription("0 9 * * 1#1,1#3"));
+      Assert.Equal("Tại 09:00 AM, vào Thứ Hai đầu tiên và Thứ Hai thứ ba của tháng", GetDescription("0 9 * * 1#1,1#3"));
       Assert.Equal("Tại 09:00 AM, vào Thứ Hai đầu tiên và Thứ Sáu thứ ba của tháng", GetDescription("0 9 * * 1#1,5#3"));
     }
   }

@@ -153,11 +153,11 @@
     <comment>EveryX0Seconds description</comment>
   </data>
   <data name="SecondsX0ThroughX1PastTheMinute" xml:space="preserve">
-    <value>từ giây {0} tới giây {1} lùi phút</value>
+    <value>từ giây {0} tới giây {1} của phút</value>
     <comment>SecondsX0ThroughX1PastTheMinute description</comment>
   </data>
   <data name="AtX0SecondsPastTheMinute" xml:space="preserve">
-    <value>kém {0} giây</value>
+    <value>vào giây {0} của phút</value>
     <comment>AtX0SecondsPastTheMinute description</comment>
   </data>
   <data name="EveryX0Minutes" xml:space="preserve">
@@ -165,11 +165,11 @@
     <comment>EveryX0Minutes description</comment>
   </data>
   <data name="MinutesX0ThroughX1PastTheHour" xml:space="preserve">
-    <value>từ phút {0} đến phút {1} lùi giờ</value>
+    <value>từ phút {0} đến phút {1} của giờ</value>
     <comment>MinutesX0ThroughX1PastTheHour description</comment>
   </data>
   <data name="AtX0MinutesPastTheHour" xml:space="preserve">
-    <value>kém {0} phút</value>
+    <value>vào phút {0} của giờ</value>
     <comment>AtX0MinutesPastTheHour description</comment>
   </data>
   <data name="EveryX0Hours" xml:space="preserve">
@@ -201,7 +201,7 @@
     <comment>First description</comment>
   </data>
   <data name="Second" xml:space="preserve">
-    <value>giây</value>
+    <value>thứ hai</value>
     <comment>Second description</comment>
   </data>
   <data name="Third" xml:space="preserve">
@@ -216,8 +216,12 @@
     <value>thứ năm</value>
     <comment>Fifth description</comment>
   </data>
+  <data name="OrdinalX0DayOfWeekX1" xml:space="preserve">
+    <value>{1} {0}</value>
+    <comment>Order of an ordinal ({0}) and a day name ({1}), e.g. "the second Monday"</comment>
+  </data>
   <data name="CommaOnThe" xml:space="preserve">
-    <value>, tại</value>
+    <value>, vào </value>
     <comment>OnThe description</comment>
   </data>
   <data name="SpaceX0OfTheMonth" xml:space="preserve">

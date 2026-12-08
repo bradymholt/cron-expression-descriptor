@@ -237,7 +237,7 @@
     <comment>CommaOrOnX0 description - used when both day-of-month and day-of-week are specified (OR logic)</comment>
   </data>
   <data name="CommaEveryX0Months" xml:space="preserve">
-    <value>, 每 {0} 月</value>
+    <value>, 每 {0} 個月</value>
     <comment>EveryX0Months description</comment>
   </data>
   <data name="CommaEveryX0Weeks" xml:space="preserve">
@@ -265,7 +265,7 @@
     <comment>WeekdayNearestDayX0 description</comment>
   </data>
   <data name="CommaOnTheX0OfTheMonth" xml:space="preserve">
-    <value>, 每月的 {0}</value>
+    <value>, 每月的{0}</value>
     <comment>CommaOnTheX0OfTheMonth description</comment>
   </data>
   <data name="CommaEveryX0Days" xml:space="preserve">

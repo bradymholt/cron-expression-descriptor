@@ -199,25 +199,25 @@ namespace CronExpressionDescriptor.Test
         [Fact]
         public void TestFirstWeekdayOfTheMonth()
         {
-            Assert.Equal("每分钟, 每月的 第一个平日", GetDescription("* * 1W * *"));
+            Assert.Equal("每分钟, 每月的第一个平日", GetDescription("* * 1W * *"));
         }
 
         [Fact]
         public void TestFirstWeekdayOfTheMonth2()
         {
-            Assert.Equal("每分钟, 每月的 第一个平日", GetDescription("* * W1 * *"));
+            Assert.Equal("每分钟, 每月的第一个平日", GetDescription("* * W1 * *"));
         }
 
         [Fact]
         public void TestParticularWeekdayOfTheMonth()
         {
-            Assert.Equal("每分钟, 每月的 最接近 5 号的平日", GetDescription("* * 5W * *"));
+            Assert.Equal("每分钟, 每月的最接近 5 号的平日", GetDescription("* * 5W * *"));
         }
 
         [Fact]
         public void TestParticularWeekdayOfTheMonth2()
         {
-            Assert.Equal("每分钟, 每月的 最接近 5 号的平日", GetDescription("* * W5 * *"));
+            Assert.Equal("每分钟, 每月的最接近 5 号的平日", GetDescription("* * W5 * *"));
         }
 
         [Fact]
@@ -365,7 +365,7 @@ namespace CronExpressionDescriptor.Test
         [Fact]
         public void TestMonthInternalWithStepValue()
         {
-            Assert.Equal("在 07:05 AM, 每 2 月, 三月 到 十二月", GetDescription("0 5 7 ? 3/2 ? *"));
+            Assert.Equal("在 07:05 AM, 每 2 个月, 三月 到 十二月", GetDescription("0 5 7 ? 3/2 ? *"));
         }
 
         [Fact]

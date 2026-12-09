@@ -184,6 +184,12 @@ namespace CronExpressionDescriptor.Test
         }
 
         [Fact]
+        public void TestDaysBeforeTheLastDayOfTheMonth()
+        {
+            Assert.Equal("Saat 00:00, ayın son gününden 2 gün önce", GetDescription("0 0 L-2 * *"));
+        }
+
+        [Fact]
 
         public void TestLastWeekdayOfTheMonth()
         {
@@ -214,13 +220,13 @@ namespace CronExpressionDescriptor.Test
 
         public void TestParticularWeekdayOfTheMonth()
         {
-            Assert.Equal("Her dakika, ayın 5. günü sonrasındaki ilk iş günü", GetDescription("* * 5W * *"));
+            Assert.Equal("Her dakika, ayın 5. gününe en yakın iş günü", GetDescription("* * 5W * *"));
         }
         [Fact]
 
         public void TestParticularWeekdayOfTheMonth2()
         {
-            Assert.Equal("Her dakika, ayın 5. günü sonrasındaki ilk iş günü", GetDescription("* * W5 * *"));
+            Assert.Equal("Her dakika, ayın 5. gününe en yakın iş günü", GetDescription("* * W5 * *"));
         }
 
         [Fact]

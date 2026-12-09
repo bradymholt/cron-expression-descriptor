@@ -115,7 +115,7 @@ namespace CronExpressionDescriptor.Test
     [Fact]
     public void TestDayOfMonth()
     {
-      Assert.ContainsCaseInsensitive("Сағат 12:23, 15-ші күні ай", GetDescription("23 12 15 * *"));
+      Assert.ContainsCaseInsensitive("Сағат 12:23, айдың 15-ші күні", GetDescription("23 12 15 * *"));
     }
 
     [Fact]
@@ -173,39 +173,45 @@ namespace CronExpressionDescriptor.Test
     }
 
     [Fact]
+    public void TestDaysBeforeTheLastDayOfTheMonth()
+    {
+      Assert.ContainsCaseInsensitive("Сағат 12:00, айдың соңғы күнінен 2 күн бұрын", GetDescription("0 12 L-2 * *"));
+    }
+
+    [Fact]
     public void TestLastWeekdayOfTheMonth()
     {
-      Assert.ContainsCaseInsensitive("Әрбір минут сайын, соңғы жұмыс күні ай", GetDescription("* * LW * *"));
+      Assert.ContainsCaseInsensitive("Әрбір минут сайын, айдың соңғы жұмыс күні", GetDescription("* * LW * *"));
     }
 
     [Fact]
     public void TestLastWeekdayOfTheMonth2()
     {
-      Assert.ContainsCaseInsensitive("Әрбір минут сайын, соңғы жұмыс күні ай", GetDescription("* * WL * *"));
+      Assert.ContainsCaseInsensitive("Әрбір минут сайын, айдың соңғы жұмыс күні", GetDescription("* * WL * *"));
     }
 
     [Fact]
     public void TestFirstWeekdayOfTheMonth()
     {
-      Assert.ContainsCaseInsensitive("Әрбір минут сайын, бірінші жұмыс күні-айдың", GetDescription("* * 1W * *"));
+      Assert.ContainsCaseInsensitive("Әрбір минут сайын, айдың бірінші жұмыс күні", GetDescription("* * 1W * *"));
     }
 
     [Fact]
     public void TestFirstWeekdayOfTheMonth2()
     {
-      Assert.ContainsCaseInsensitive("Әрбір минут сайын, бірінші жұмыс күні-айдың", GetDescription("* * W1 * *"));
+      Assert.ContainsCaseInsensitive("Әрбір минут сайын, айдың бірінші жұмыс күні", GetDescription("* * W1 * *"));
     }
 
     [Fact]
     public void TestParticularWeekdayOfTheMonth()
     {
-      Assert.ContainsCaseInsensitive("Әрбір минут сайын, жақында 5-ші күні-айдың", GetDescription("* * 5W * *"));
+      Assert.ContainsCaseInsensitive("Әрбір минут сайын, айдың 5-ші күніне ең жақын жұмыс күні", GetDescription("* * 5W * *"));
     }
 
     [Fact]
     public void TestParticularWeekdayOfTheMonth2()
     {
-      Assert.ContainsCaseInsensitive("Әрбір минут сайын, жақында 5-ші күні-айдың", GetDescription("* * W5 * *"));
+      Assert.ContainsCaseInsensitive("Әрбір минут сайын, айдың 5-ші күніне ең жақын жұмыс күні", GetDescription("* * W5 * *"));
     }
 
     [Fact]
@@ -247,7 +253,7 @@ namespace CronExpressionDescriptor.Test
     [Fact]
     public void TestBetweenWithInterval()
     {
-      Assert.ContainsCaseInsensitive("Әрбір 3 минут, минут 2-59, сағат 01:00, 09:00, және 10:00, арасында 11 және 26-күндіз ай, Қаңтар-Маусым", GetDescription("2-59/3 1,9,22 11-26 1-6 ?"));
+      Assert.ContainsCaseInsensitive("Әрбір 3 минут, минут 2-59, сағат 01:00, 09:00, және 10:00, айдың 11 және 26 күндері аралығында, Қаңтар-Маусым", GetDescription("2-59/3 1,9,22 11-26 1-6 ?"));
     }
 
     [Fact]
@@ -295,7 +301,7 @@ namespace CronExpressionDescriptor.Test
     [Fact]
     public void TestHourRange()
     {
-      Assert.ContainsCaseInsensitive("Әрбір 30 минут, арасында 08:00 және 09:59, 5 және 20-ші күні ай", GetDescription("0 0/30 8-9 5,20 * ?"));
+      Assert.ContainsCaseInsensitive("Әрбір 30 минут, арасында 08:00 және 09:59, айдың 5 және 20-ші күні", GetDescription("0 0/30 8-9 5,20 * ?"));
     }
 
     [Fact]
@@ -347,7 +353,7 @@ namespace CronExpressionDescriptor.Test
     [Fact]
     public void TestDayOfMonthInternalWithStepValue()
     {
-      Assert.ContainsCaseInsensitive("Сағат 07:05, әрбір 3 күн, бастап 2-ші күні ай", GetDescription("0 5 7 2/3 * ? *"));
+      Assert.ContainsCaseInsensitive("Сағат 07:05, әрбір 3 күн, бастап айдың 2-ші күні", GetDescription("0 5 7 2/3 * ? *"));
     }
 
     [Fact]

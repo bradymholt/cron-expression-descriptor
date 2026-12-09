@@ -697,6 +697,20 @@ namespace CronExpressionDescriptor.Test
     }
 
     [Fact]
+    public void TestDayOfWeekStepFromMonday()
+    {
+      // Day of week starts at 0 (Sunday) by default, so "1/2" starts on Monday and is not "*/2"
+      Assert.Equal("At 12:00 PM, every 2 days of the week, Monday through Saturday", GetDescription("0 12 * * 1/2"));
+      Assert.Equal("At 07:05 AM, every 3 days of the week, Monday through Saturday", GetDescription("0 5 7 ? * 1/3 *"));
+      Assert.Equal("At 12:00 PM, every 2 days of the week", GetDescription("0 12 * * 0/2"));
+
+      // With Sunday as 1, "1/2" is "*/2"
+      var options = new Options { DayOfWeekStartIndexZero = false };
+      Assert.Equal("At 12:00 PM, every 2 days of the week", GetDescription("0 12 * * 1/2", options));
+      Assert.Equal("At 12:00 PM, every 2 days of the week, Monday through Saturday", GetDescription("0 12 * * 2/2", options));
+    }
+
+    [Fact]
     public void TestEvery2WeeksOnFriday()
     {
       Assert.Equal("At 12:00 PM, every 2 weeks, only on Friday", GetDescription("0 0 12 ? * FRI/2"));

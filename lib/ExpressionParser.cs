@@ -136,10 +136,11 @@ namespace CronExpressionDescriptor
         }
       }
 
-      // Convert 0/, 1/ to */ (seconds, minutes and hours start at 0; the rest start at 1)
+      // Convert a step from the first value ("0/" or "1/") to */. With Sunday as 0, a day of week "1/" starts on
+      // Monday, so it is not */.
       for (int i = 0; i < expressionParts.Length; i++)
       {
-        string startPrefix = i <= 2 ? "0/" : "1/";
+        string startPrefix = GetFirstValue(i) + "/";
         if (expressionParts[i].StartsWith(startPrefix))
         {
           expressionParts[i] = "*/" + expressionParts[i].Substring(startPrefix.Length);
@@ -273,12 +274,16 @@ namespace CronExpressionDescriptor
 
     private bool HasWildcardListItem(string expressionPart, int partIndex)
     {
-      // "*/1" and "<first value>/1" also cover every value: "0/1" for seconds, minutes, hours and (zero-based)
-      // day of week, "1/1" for the rest
-      bool startsAtZero = partIndex <= 2 || (partIndex == 5 && m_options.DayOfWeekStartIndexZero);
-      string firstValueStep = (startsAtZero ? "0" : "1") + "/1";
+      // "*/1" and "<first value>/1" also cover every value
+      string firstValueStep = GetFirstValue(partIndex) + "/1";
       return expressionPart.Contains(",")
         && expressionPart.Split(',').Any(item => item == "*" || item == "*/1" || item == firstValueStep);
+    }
+
+    // Seconds, minutes, hours and (zero-based) day of week start at 0; the rest start at 1
+    private string GetFirstValue(int partIndex)
+    {
+      return partIndex <= 2 || (partIndex == 5 && m_options.DayOfWeekStartIndexZero) ? "0" : "1";
     }
   }
 }

@@ -257,7 +257,7 @@
     <comment>First description</comment>
   </data>
   <data name="FirstWeekday" xml:space="preserve">
-    <value>prima zi a săptămânii</value>
+    <value>prima zi lucrătoare</value>
     <comment>FirstWeekday description</comment>
   </data>
   <data name="Fourth" xml:space="preserve">
@@ -293,7 +293,7 @@
     <comment>Third description</comment>
   </data>
   <data name="WeekdayNearestDayX0" xml:space="preserve">
-    <value>cea mai apropiată zi a săptămânii de ziua {0}</value>
+    <value>cea mai apropiată zi lucrătoare de ziua {0}</value>
     <comment>WeekdayNearestDayX0 description</comment>
   </data>
   <data name="CommaMinX0ThroughMinX1" xml:space="preserve">

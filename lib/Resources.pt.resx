@@ -202,7 +202,7 @@
     <comment>CommaOnTheLastDayOfTheMonth description</comment>
   </data>
   <data name="CommaOnTheLastWeekdayOfTheMonth" xml:space="preserve">
-    <value>, no último dia da semana do mês</value>
+    <value>, no último dia útil do mês</value>
     <comment>OnTheLastWeekdayOfTheMonth description</comment>
   </data>
   <data name="CommaOnTheLastX0OfTheMonth" xml:space="preserve">
@@ -253,7 +253,7 @@
     <comment>First description</comment>
   </data>
   <data name="FirstWeekday" xml:space="preserve">
-    <value>primeiro dia da semana</value>
+    <value>primeiro dia útil</value>
     <comment>FirstWeekday description</comment>
   </data>
   <data name="Fourth" xml:space="preserve">
@@ -289,7 +289,7 @@
     <comment>Third description</comment>
   </data>
   <data name="WeekdayNearestDayX0" xml:space="preserve">
-    <value>dia da semana mais próximo do dia {0}</value>
+    <value>dia útil mais próximo do dia {0}</value>
     <comment>WeekdayNearestDayX0 description</comment>
   </data>
   <data name="CommaEveryX0Years" xml:space="preserve">

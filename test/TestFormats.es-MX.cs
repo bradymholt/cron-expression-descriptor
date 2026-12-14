@@ -159,7 +159,9 @@ namespace CronExpressionDescriptor.Test
         [Fact]
         public void TestDayOfWeekOnceInMonth()
         {
-            Assert.ContainsCaseInsensitive("Cada un minuto, el tercero lunes del mes", GetDescription("* * * * MON#3"));
+            Assert.ContainsCaseInsensitive("Cada un minuto, el tercer lunes del mes", GetDescription("* * * * MON#3"));
+            Assert.ContainsCaseInsensitive("Cada un minuto, el primer lunes del mes", GetDescription("* * * * MON#1"));
+            Assert.ContainsCaseInsensitive("Cada un minuto, el primer y tercer lunes del mes", GetDescription("* * * * MON#1,MON#3"));
         }
 
         [Fact]
@@ -201,13 +203,13 @@ namespace CronExpressionDescriptor.Test
         [Fact]
         public void TestParticularWeekdayOfTheMonth()
         {
-            Assert.ContainsCaseInsensitive("Cada un minuto, el el día más próximo al día hábil 5 del mes", GetDescription("* * 5W * *"));
+            Assert.ContainsCaseInsensitive("Cada un minuto, el día hábil más próximo al 5 del mes", GetDescription("* * 5W * *"));
         }
 
         [Fact]
         public void TestParticularWeekdayOfTheMonth2()
         {
-            Assert.ContainsCaseInsensitive("Cada un minuto, el el día más próximo al día hábil 5 del mes", GetDescription("* * W5 * *"));
+            Assert.ContainsCaseInsensitive("Cada un minuto, el día hábil más próximo al 5 del mes", GetDescription("* * W5 * *"));
         }
 
         [Fact]

@@ -197,7 +197,7 @@
     <comment>Descripción X0 hasta X1</comment>
   </data>
   <data name="First" xml:space="preserve">
-    <value>primero</value>
+    <value>primer</value>
     <comment>Descripción Primero</comment>
   </data>
   <data name="Second" xml:space="preserve">
@@ -205,7 +205,7 @@
     <comment>Descripción Segundo</comment>
   </data>
   <data name="Third" xml:space="preserve">
-    <value>tercero</value>
+    <value>tercer</value>
     <comment>Descripción Tercero</comment>
   </data>
   <data name="Fourth" xml:space="preserve">
@@ -261,7 +261,7 @@
     <comment>Descripción Primer día hábil</comment>
   </data>
   <data name="WeekdayNearestDayX0" xml:space="preserve">
-    <value>el día más próximo al día hábil {0}</value>
+    <value>día hábil más próximo al {0}</value>
     <comment>Descripción El día más próximo al día hábil X0</comment>
   </data>
   <data name="CommaOnTheX0OfTheMonth" xml:space="preserve">

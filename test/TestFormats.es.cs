@@ -159,6 +159,7 @@ namespace CronExpressionDescriptor.Test
         public void TestDayOfWeekOnceInMonth()
         {
             Assert.ContainsCaseInsensitive("Cada minuto, en el tercer lunes del mes", GetDescription("* * * * MON#3"));
+            Assert.ContainsCaseInsensitive("Cada minuto, en el primer lunes del mes", GetDescription("* * * * MON#1"));
         }
 
         [Fact]

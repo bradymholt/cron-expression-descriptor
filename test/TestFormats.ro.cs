@@ -232,39 +232,39 @@ namespace CronExpressionDescriptor.Test
         [Fact]
         public void TestFirstWeekdayOfTheMonth()
         {
-            Harness(cron: "* * 1W * *", expected: "În fiecare minut, în prima zi a săptămânii a lunii"
-                , expectedVerbose: "În fiecare minut, în fiecare oră, în prima zi a săptămânii a lunii");
+            Harness(cron: "* * 1W * *", expected: "În fiecare minut, în prima zi lucrătoare a lunii"
+                , expectedVerbose: "În fiecare minut, în fiecare oră, în prima zi lucrătoare a lunii");
         }
 
         [Fact]
         public void TestThirteenthWeekdayOfTheMonth()
         {
             Harness(cron: "* * 13W * *",
-                expected: "În fiecare minut, în cea mai apropiată zi a săptămânii de ziua 13 a lunii",
-                expectedVerbose: "În fiecare minut, în fiecare oră, în cea mai apropiată zi a săptămânii de ziua 13 a lunii");
+                expected: "În fiecare minut, în cea mai apropiată zi lucrătoare de ziua 13 a lunii",
+                expectedVerbose: "În fiecare minut, în fiecare oră, în cea mai apropiată zi lucrătoare de ziua 13 a lunii");
         }
 
         [Fact]
         public void TestFirstWeekdayOfTheMonth2()
         {
-            Harness(cron: "* * W1 * *", expected: "În fiecare minut, în prima zi a săptămânii a lunii"
-               , expectedVerbose: "În fiecare minut, în fiecare oră, în prima zi a săptămânii a lunii");
+            Harness(cron: "* * W1 * *", expected: "În fiecare minut, în prima zi lucrătoare a lunii"
+               , expectedVerbose: "În fiecare minut, în fiecare oră, în prima zi lucrătoare a lunii");
         }
 
         [Fact]
         public void TestParticularWeekdayOfTheMonth()
         {
             Harness(cron: "* * 5W * *",
-                expected: "În fiecare minut, în cea mai apropiată zi a săptămânii de ziua 5 a lunii", 
-                expectedVerbose: "În fiecare minut, în fiecare oră, în cea mai apropiată zi a săptămânii de ziua 5 a lunii");
+                expected: "În fiecare minut, în cea mai apropiată zi lucrătoare de ziua 5 a lunii", 
+                expectedVerbose: "În fiecare minut, în fiecare oră, în cea mai apropiată zi lucrătoare de ziua 5 a lunii");
         }
 
         [Fact]
         public void TestParticularWeekdayOfTheMonth2()
         {
             Harness(cron: "* * W5 * *",
-                expected: "În fiecare minut, în cea mai apropiată zi a săptămânii de ziua 5 a lunii",
-                expectedVerbose: "În fiecare minut, în fiecare oră, în cea mai apropiată zi a săptămânii de ziua 5 a lunii");
+                expected: "În fiecare minut, în cea mai apropiată zi lucrătoare de ziua 5 a lunii",
+                expectedVerbose: "În fiecare minut, în fiecare oră, în cea mai apropiată zi lucrătoare de ziua 5 a lunii");
         }
 
         [Fact]

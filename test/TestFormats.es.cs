@@ -177,37 +177,37 @@ namespace CronExpressionDescriptor.Test
         [Fact]
         public void TestLastWeekdayOfTheMonth()
         {
-            Assert.ContainsCaseInsensitive("Cada minuto, en el último día de la semana del mes", GetDescription("* * LW * *"));
+            Assert.ContainsCaseInsensitive("Cada minuto, en el último día hábil del mes", GetDescription("* * LW * *"));
         }
 
         [Fact]
         public void TestLastWeekdayOfTheMonth2()
         {
-            Assert.ContainsCaseInsensitive("Cada minuto, en el último día de la semana del mes", GetDescription("* * WL * *"));
+            Assert.ContainsCaseInsensitive("Cada minuto, en el último día hábil del mes", GetDescription("* * WL * *"));
         }
 
         [Fact]
         public void TestFirstWeekdayOfTheMonth()
         {
-            Assert.ContainsCaseInsensitive("Cada minuto, en el primer día de la semana del mes", GetDescription("* * 1W * *"));
+            Assert.ContainsCaseInsensitive("Cada minuto, en el primer día hábil del mes", GetDescription("* * 1W * *"));
         }
 
         [Fact]
         public void TestFirstWeekdayOfTheMonth2()
         {
-            Assert.ContainsCaseInsensitive("Cada minuto, en el primer día de la semana del mes", GetDescription("* * W1 * *"));
+            Assert.ContainsCaseInsensitive("Cada minuto, en el primer día hábil del mes", GetDescription("* * W1 * *"));
         }
 
         [Fact]
         public void TestParticularWeekdayOfTheMonth()
         {
-            Assert.ContainsCaseInsensitive("Cada minuto, en el día de la semana más próximo al 5 del mes", GetDescription("* * 5W * *"));
+            Assert.ContainsCaseInsensitive("Cada minuto, en el día hábil más próximo al 5 del mes", GetDescription("* * 5W * *"));
         }
 
         [Fact]
         public void TestParticularWeekdayOfTheMonth2()
         {
-            Assert.ContainsCaseInsensitive("Cada minuto, en el día de la semana más próximo al 5 del mes", GetDescription("* * W5 * *"));
+            Assert.ContainsCaseInsensitive("Cada minuto, en el día hábil más próximo al 5 del mes", GetDescription("* * W5 * *"));
         }
 
         [Fact]

@@ -176,37 +176,37 @@ namespace CronExpressionDescriptor.Test
         [Fact]
         public void TestLastWeekdayOfTheMonth()
         {
-            Assert.ContainsCaseInsensitive("Ogni minuto, nell'ultima settimana del mese", GetDescription("* * LW * *"));
+            Assert.ContainsCaseInsensitive("Ogni minuto, l'ultimo giorno lavorativo del mese", GetDescription("* * LW * *"));
         }
 
         [Fact]
         public void TestLastWeekdayOfTheMonth2()
         {
-            Assert.ContainsCaseInsensitive("Ogni minuto, nell'ultima settimana del mese", GetDescription("* * WL * *"));
+            Assert.ContainsCaseInsensitive("Ogni minuto, l'ultimo giorno lavorativo del mese", GetDescription("* * WL * *"));
         }
 
         [Fact]
         public void TestFirstWeekdayOfTheMonth()
         {
-            Assert.ContainsCaseInsensitive("Ogni minuto, il primo giorno della settimana del mese", GetDescription("* * 1W * *"));
+            Assert.ContainsCaseInsensitive("Ogni minuto, il primo giorno lavorativo del mese", GetDescription("* * 1W * *"));
         }
 
         [Fact]
         public void TestFirstWeekdayOfTheMonth2()
         {
-            Assert.ContainsCaseInsensitive("Ogni minuto, il primo giorno della settimana del mese", GetDescription("* * W1 * *"));
+            Assert.ContainsCaseInsensitive("Ogni minuto, il primo giorno lavorativo del mese", GetDescription("* * W1 * *"));
         }
 
         [Fact]
         public void TestParticularWeekdayOfTheMonth()
         {
-            Assert.ContainsCaseInsensitive("Ogni minuto, il giorno della settimana più vicino al 5 del mese", GetDescription("* * 5W * *"));
+            Assert.ContainsCaseInsensitive("Ogni minuto, il giorno lavorativo più vicino al 5 del mese", GetDescription("* * 5W * *"));
         }
 
         [Fact]
         public void TestParticularWeekdayOfTheMonth2()
         {
-            Assert.ContainsCaseInsensitive("Ogni minuto, il giorno della settimana più vicino al 5 del mese", GetDescription("* * W5 * *"));
+            Assert.ContainsCaseInsensitive("Ogni minuto, il giorno lavorativo più vicino al 5 del mese", GetDescription("* * W5 * *"));
         }
 
         [Fact]

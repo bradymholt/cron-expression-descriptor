@@ -257,7 +257,7 @@
     <comment>First description</comment>
   </data>
   <data name="FirstWeekday" xml:space="preserve">
-    <value>första dagen i veckan</value>
+    <value>första veckodagen</value>
     <comment>FirstWeekday description</comment>
   </data>
   <data name="Fourth" xml:space="preserve">

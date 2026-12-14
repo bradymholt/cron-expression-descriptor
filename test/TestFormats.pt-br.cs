@@ -161,35 +161,35 @@ namespace CronExpressionDescriptor.Test
         [Fact]
         public void TestLastWeekdayOfTheMonth()
         {
-            Assert.Equal("A cada minuto, no último dia da semana do mês", GetDescription("* * LW * *"));
+            Assert.Equal("A cada minuto, no último dia útil do mês", GetDescription("* * LW * *"));
         }
 
         [Fact]
         public void TestLastWeekdayOfTheMonth2()
         {
-            Assert.Equal("A cada minuto, no último dia da semana do mês", GetDescription("* * WL * *"));
+            Assert.Equal("A cada minuto, no último dia útil do mês", GetDescription("* * WL * *"));
         }
         [Fact]
         public void TestFirstWeekdayOfTheMonth()
         {
-            Assert.Equal("A cada minuto, no primeiro dia da semana do mês", GetDescription("* * 1W * *"));
+            Assert.Equal("A cada minuto, no primeiro dia útil do mês", GetDescription("* * 1W * *"));
         }
 
         [Fact]
         public void TestFirstWeekdayOfTheMonth2()
         {
-            Assert.Equal("A cada minuto, no primeiro dia da semana do mês", GetDescription("* * W1 * *"));
+            Assert.Equal("A cada minuto, no primeiro dia útil do mês", GetDescription("* * W1 * *"));
         }
 
         [Fact]
         public void TestParticularWeekdayOfTheMonth()
         {
-            Assert.Equal("A cada minuto, no dia da semana mais próximo do dia 5 do mês", GetDescription("* * 5W * *"));
+            Assert.Equal("A cada minuto, no dia útil mais próximo do dia 5 do mês", GetDescription("* * 5W * *"));
         }
         [Fact]
         public void TestParticularWeekdayOfTheMonth2()
         {
-            Assert.Equal("A cada minuto, no dia da semana mais próximo do dia 5 do mês", GetDescription("* * W5 * *"));
+            Assert.Equal("A cada minuto, no dia útil mais próximo do dia 5 do mês", GetDescription("* * W5 * *"));
         }
 
         [Fact]

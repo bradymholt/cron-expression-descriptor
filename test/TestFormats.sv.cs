@@ -229,7 +229,7 @@ namespace CronExpressionDescriptor.Test
         public void TestFirstWeekdayOfTheMonth()
         {
             Assert.ContainsCaseInsensitive(
-                "Varje minut, den första dagen i veckan i månaden", GetDescription("* * 1W * *"));
+                "Varje minut, den första veckodagen i månaden", GetDescription("* * 1W * *"));
         }
 
         [Fact]
@@ -237,7 +237,7 @@ namespace CronExpressionDescriptor.Test
         public void TestFirstWeekdayOfTheMonth2()
         {
             Assert.ContainsCaseInsensitive(
-                "Varje minut, den första dagen i veckan i månaden", GetDescription("* * W1 * *"));
+                "Varje minut, den första veckodagen i månaden", GetDescription("* * W1 * *"));
         }
 
         [Fact]

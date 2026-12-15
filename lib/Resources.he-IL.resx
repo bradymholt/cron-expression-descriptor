@@ -257,15 +257,15 @@
     <comment>OnTheLastWeekdayOfTheMonth description</comment>
   </data>
   <data name="FirstWeekday" xml:space="preserve">
-    <value>יום הראשון בשבוע</value>
+    <value>יום העבודה הראשון</value>
     <comment>FirstWeekday description</comment>
   </data>
   <data name="WeekdayNearestDayX0" xml:space="preserve">
-    <value>יום בשבוע הקרוב ל-{0}</value>
+    <value>יום העבודה הקרוב ל-{0}</value>
     <comment>WeekdayNearestDayX0 description</comment>
   </data>
   <data name="CommaOnTheX0OfTheMonth" xml:space="preserve">
-    <value>, ביום {0} של החודש</value>
+    <value>, ב{0} של החודש</value>
     <comment>CommaOnTheX0OfTheMonth description</comment>
   </data>
   <data name="CommaEveryX0Days" xml:space="preserve">

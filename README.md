@@ -216,6 +216,20 @@ This library does not fully validate cron expressions and assumes the expression
 
 No. [Cronos](https://github.com/HangfireIO/Cronos) can.
 
+## Sponsors
+
+Thank you to the following sponsors of this project!
+
+<a href="https://github.com/microsoft"><img src="https://github.com/microsoft.png" width="50px" alt="microsoft" style="max-width: 100%;"></a>
+<a href="https://github.com/github"><img src="https://github.com/github.png" width="50px" alt="github" style="max-width: 100%;"></a>
+<a href="https://github.com/DevUtilsApp"><img src="https://github.com/DevUtilsApp.png" width="50px" alt="DevUtilsApp" style="max-width: 100%;"></a>
+<a href="https://github.com/getsentry"><img src="https://github.com/getsentry.png" width="50px" alt="getsentry" style="max-width: 100%;"></a>
+<a href="https://github.com/KevinWang15"><img src="https://github.com/KevinWang15.png" width="50px" alt="KevinWang15" style="max-width: 100%;"></a>
+<a href="https://github.com/timheuer"><img src="https://github.com/timheuer.png" width="50px" alt="timheuer" style="max-width: 100%;"></a>
+<a href="https://github.com/codecov"><img src="https://github.com/codecov.png" width="50px" alt="codecov" style="max-width: 100%;"></a>
+<a href="https://github.com/jobrunr"><img src="https://github.com/jobrunr.png" width="50px" alt="jobrunr" style="max-width: 100%;"></a>
+<a href="https://github.com/canonical"><img src="https://github.com/canonical.png" width="50px" alt="canonical" style="max-width: 100%;"></a>
+
 ## License
 
 [MIT](https://github.com/bradymholt/cron-expression-descriptor/blob/master/LICENSE) © [Brady Holt](https://www.geekytidbits.com)

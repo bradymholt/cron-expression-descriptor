@@ -297,7 +297,7 @@
     <comment>CommaEveryX0Years description</comment>
   </data>
   <data name="CommaStartingX0" xml:space="preserve">
-    <value>, 開始 {0}</value>
+    <value>, {0} 開始</value>
     <comment>CommaStartingX0 description</comment>
   </data>
   <data name="CommaDaysBeforeTheLastDayOfTheMonth" xml:space="preserve">

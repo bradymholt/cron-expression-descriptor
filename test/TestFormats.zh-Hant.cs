@@ -341,25 +341,25 @@ namespace CronExpressionDescriptor.Test
         public void TestSecondsInternalWithStepValue()
         {
             // GitHub Issue #49: https://github.com/bradymholt/cron-expression-descriptor/issues/49
-            Assert.Equal("每 30 秒, 開始 在每分鐘的 5 秒", GetDescription("5/30 * * * * ?"));
+            Assert.Equal("每 30 秒, 在每分鐘的 5 秒 開始", GetDescription("5/30 * * * * ?"));
         }
 
         [Fact]
         public void TestMinutesInternalWithStepValue()
         {
-            Assert.Equal("每 30 分鐘, 開始 在每小時的 5 分", GetDescription("0 5/30 * * * ?"));
+            Assert.Equal("每 30 分鐘, 在每小時的 5 分 開始", GetDescription("0 5/30 * * * ?"));
         }
 
         [Fact]
         public void TestHoursInternalWithStepValue()
         {
-            Assert.Equal("每秒, 每 8 小時, 開始 在 05:00 AM", GetDescription(" * * 5/8 * * ?"));
+            Assert.Equal("每秒, 每 8 小時, 在 05:00 AM 開始", GetDescription(" * * 5/8 * * ?"));
         }
 
         [Fact]
         public void TestDayOfMonthInternalWithStepValue()
         {
-            Assert.Equal("在 07:05 AM, 每 3 天, 開始 每月的 2 號", GetDescription("0 5 7 2/3 * ? *"));
+            Assert.Equal("在 07:05 AM, 每 3 天, 每月的 2 號 開始", GetDescription("0 5 7 2/3 * ? *"));
         }
 
         [IgnoreOnWindowsFact]

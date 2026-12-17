@@ -179,6 +179,13 @@ namespace CronExpressionDescriptor.Test
         }
 
         [Fact]
+        public void TestLastDayInList()
+        {
+            Assert.Equal("Каждую минуту, в 1 число месяца и в последний день месяца", GetDescription("* * 1,L * *"));
+            Assert.Equal("Каждую минуту, в 1 число месяца и в последний будний день месяца", GetDescription("* * 1,LW * *"));
+        }
+
+        [Fact]
         public void TestLastWeekdayOfTheMonth2()
         {
             Assert.ContainsCaseInsensitive("Каждую минуту, в последний будний день месяца", GetDescription("* * WL * *"));

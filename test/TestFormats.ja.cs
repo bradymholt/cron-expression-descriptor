@@ -50,5 +50,12 @@ namespace CronExpressionDescriptor.Test
     {
       Assert.Equal("毎分, 月の最後の 木曜日", GetDescription("* * * * 4L"));
     }
+
+    [Fact]
+    public void TestLastDayInList()
+    {
+      Assert.Equal("毎分, 1 日 と 月の最終日", GetDescription("* * 1,L * *"));
+      Assert.Equal("毎分, 1 日 と 月の最後の平日", GetDescription("* * 1,LW * *"));
+    }
   }
 }

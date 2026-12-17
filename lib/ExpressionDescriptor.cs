@@ -657,19 +657,25 @@ namespace CronExpressionDescriptor
       return Regex.IsMatch(dayOfMonthItem, @"^L-\d{1,2}$");
     }
 
+    private static bool IsLastDayItem(string dayOfMonthItem)
+    {
+      return dayOfMonthItem == "L" || dayOfMonthItem == "LW" || dayOfMonthItem == "WL" || IsLastDayOffset(dayOfMonthItem);
+    }
+
     private string GetDayOfMonthDescription(string expression)
     {
       string description = null;
 
-      // A list with L-n items (e.g. 1,L-3) runs on each of them, so describe the L-n items on their own.
-      // Otherwise the L-n match below takes the whole list and the other items are lost.
+      // A list with L, LW or L-n items (e.g. 1,L or 1,L-3) runs on each of them, so describe those items on their own.
+      // Otherwise the L-n match below takes the whole list and the other items are lost, and L and LW are
+      // written as is ("on day 1 and L of the month").
       string[] dayOfMonthItems = expression.Split(',');
-      string[] lastDayOffsetItems = dayOfMonthItems.Where(IsLastDayOffset).ToArray();
-      if (dayOfMonthItems.Length > 1 && lastDayOffsetItems.Length > 0)
+      string[] lastDayItems = dayOfMonthItems.Where(IsLastDayItem).OrderBy(s => IsLastDayOffset(s) ? 1 : 0).ToArray();
+      if (dayOfMonthItems.Length > 1 && lastDayItems.Length > 0)
       {
-        string[] otherItems = dayOfMonthItems.Where(s => !IsLastDayOffset(s)).ToArray();
+        string[] otherItems = dayOfMonthItems.Where(s => !IsLastDayItem(s)).ToArray();
         string[] parts = (otherItems.Length > 0 ? new[] { string.Join(",", otherItems) } : new string[0])
-            .Concat(lastDayOffsetItems)
+            .Concat(lastDayItems)
             .Select(GetDayOfMonthDescription)
             .Where(s => !string.IsNullOrEmpty(s))
             .Select((s, i) => i == 0 ? s : GetString("SpaceAndSpace") + s.TrimStart(LeadingCommaChars).TrimStart())

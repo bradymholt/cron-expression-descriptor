@@ -235,6 +235,17 @@ namespace CronExpressionDescriptor.Test
     }
 
     [Fact]
+    public void TestLastDayInList()
+    {
+      Assert.Equal("At 12:00 AM, on day 1 of the month and on the last day of the month", GetDescription("0 0 1,L * *"));
+      Assert.Equal("At 12:00 AM, on day 15 of the month and on the last day of the month", GetDescription("0 0 L,15 * *"));
+      Assert.Equal("At 12:00 AM, on day 1 and 15 of the month and on the last day of the month", GetDescription("0 0 1,15,L * *"));
+      Assert.Equal("At 12:00 AM, on day 1 of the month and on the last weekday of the month", GetDescription("0 0 1,LW * *"));
+      Assert.Equal("At 12:00 AM, every 2 days, between day 1 and 5 of the month and on the last day of the month", GetDescription("0 0 1-5/2,L * *"));
+      Assert.Equal("At 12:00 AM, on the last day of the month and 3 days before the last day of the month", GetDescription("0 0 L,L-3 * *"));
+    }
+
+    [Fact]
     public void TestLastWeekdayOfTheMonth()
     {
       Assert.Equal("Every minute, on the last weekday of the month", GetDescription("* * LW * *"));

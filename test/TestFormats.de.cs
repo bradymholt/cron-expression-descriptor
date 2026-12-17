@@ -179,6 +179,13 @@ namespace CronExpressionDescriptor.Test
         }
 
         [Fact]
+        public void TestLastDayInList()
+        {
+            Assert.Equal("Jede Minute, am 1 Tag des Monats und am letzten Tag des Monats", GetDescription("* * 1,L * *"));
+            Assert.Equal("Jede Minute, am 1 Tag des Monats und am letzten Werktag des Monats", GetDescription("* * 1,LW * *"));
+        }
+
+        [Fact]
         public void TestLastWeekdayOfTheMonth2()
         {
             Assert.Equal("Jede Minute, am letzten Werktag des Monats", GetDescription("* * WL * *"));

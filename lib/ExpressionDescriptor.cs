@@ -18,7 +18,7 @@ namespace CronExpressionDescriptor
     private static readonly char[] LeadingCommaChars = new char[] { ',', '\u060C' };
     private static readonly Regex ArabicLeadingPrepositionRegex = new Regex(@"^(?:\u0641\u064A|\u0639\u0646\u062F) ");
 
-    private readonly string[] m_24hourTimeFormatTwoLetterISOLanguageName = new string[] { "ru", "uk", "de", "it", "tr", "pl", "ro", "da", "sl", "fi", "sv", "nb", "hu", "cs", "ky", "fr", "nl", "pt" };
+    private readonly string[] m_24hourTimeFormatTwoLetterISOLanguageName = new string[] { "ru", "uk", "de", "it", "tr", "pl", "ro", "da", "sl", "fi", "sv", "nb", "hu", "cs", "ky", "fr", "nl", "pt", "az" };
 
     private string m_expression;
     private Options m_options;

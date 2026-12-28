@@ -720,6 +720,18 @@ namespace CronExpressionDescriptor.Test
     }
 
     [Fact]
+    public void TestDayOfWeekRangeThroughSundayWithStepValue()
+    {
+      // Sunday is stored as 0, so the end of these ranges is a lower number than the start
+      Assert.Equal("At 12:00 PM, every 2 days of the week, Monday through Sunday", GetDescription("0 12 * * 1-7/2"));
+      Assert.Equal("At 12:00 PM, every 2 days of the week, Friday through Sunday", GetDescription("0 12 * * FRI-SUN/2"));
+      Assert.Equal("At 12:00 PM, every 2 days of the week, Friday through Monday", GetDescription("0 12 * * FRI-MON/2"));
+
+      // A step no smaller than the range still means weeks
+      Assert.Equal("At 12:00 PM, every 3 weeks, Friday through Sunday", GetDescription("0 12 * * FRI-SUN/3"));
+    }
+
+    [Fact]
     public void TestEvery4WeeksTueAndFri()
     {
       Assert.Equal("At 12:00 PM, every 4 weeks, only on Tuesday and Friday", GetDescription("0 0 12 ? * TUE,FRI/4"));

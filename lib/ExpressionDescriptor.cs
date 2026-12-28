@@ -485,7 +485,9 @@ namespace CronExpressionDescriptor
       string[] rangeParts = basePart.Split('-');
       int rangeStart = int.Parse(rangeParts[0]);
       int rangeEnd = int.Parse(rangeParts[1]);
-      if (int.Parse(stepPart) < rangeEnd - rangeStart + 1)
+      // Sunday is 0, so a range can end on a lower number than it starts (e.g. 1-7 is normalized to 1-0)
+      int daysInRange = (rangeEnd - rangeStart + 7) % 7 + 1;
+      if (int.Parse(stepPart) < daysInRange)
       {
         return null;
       }

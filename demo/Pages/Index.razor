@@ -180,7 +180,7 @@
     // Mirrors ExpressionParser's rule for whether a 6 part expression ends in a year or starts with seconds
     private static List<(string, string)> GetFields(string expression)
     {
-        var parts = (expression ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        var parts = (expression ?? "").Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries);
         var labels = parts.Length switch
         {
             5 => AllFieldLabels[1..6],

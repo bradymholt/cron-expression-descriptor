@@ -6,6 +6,17 @@ namespace CronExpressionDescriptor.Test
 {
     public class TestParsing
     {
+        [Theory]
+        [InlineData("30  11 * * 1-5")]
+        [InlineData("30\t11 * * 1-5")]
+        [InlineData("30  \t11\t  * * 1-5")]
+        public void TestHorizontalWhitespaceBetweenFields(string expression)
+        {
+            var result = ExpressionDescriptor.GetDescription(expression, new Options { Locale = "en" });
+
+            Assert.Equal("At 11:30 AM, Monday through Friday", result);
+        }
+
         [Fact]
         public void TestWeekDayAndMonthParsing()
         {

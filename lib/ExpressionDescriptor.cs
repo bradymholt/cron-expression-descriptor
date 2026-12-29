@@ -749,7 +749,7 @@ namespace CronExpressionDescriptor
       string description = GetSegmentDescription(m_expressionParts[6],
           string.Empty,
          (s => Regex.IsMatch(s, @"^\d+$") ?
-          new DateTime(Convert.ToInt32(s), 1, 1).ToString("yyyy") : s),
+          new DateTime(Convert.ToInt32(s), 1, 1).ToString("yyyy", CultureInfo.InvariantCulture) : s),
          (s => string.Format(GetString("CommaEveryX0Years"), s)),
          (s => GetString("CommaYearX0ThroughYearX1") ?? GetString("CommaX0ThroughX1")),
          (s => GetString("CommaOnlyInYearX0")),
